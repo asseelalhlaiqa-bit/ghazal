@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GHAZAL</title>
+</head>
+<body>
+    
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebiNet | ويب نت - التكنولوجيا كما لم ترها من قبل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&display=swap');
+
+        :root {
+            --light-blue: #ade8f4;
+            --light-pink: #ffb5a7;
+            --dark-blue: #0077b6;
+            --dark-pink: #f07167;
+            --dark: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* --- شريط العرض العلوي المتطور --- */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 20px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .logo-box {
+            background: linear-gradient(135deg, var(--light-blue), var(--light-pink));
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--dark);
+            box-shadow: 0 0 15px rgba(173, 232, 244, 0.4);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(to right, var(--light-blue), var(--light-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-wrapper {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 10px 20px 10px 45px;
+            border-radius: 25px;
+            border: 2px solid var(--light-blue);
+            background: #0f172a;
+            color: white;
+            font-family: 'Cairo';
+            box-sizing: border-box;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--light-blue);
+        }
+
+        .cart-btn-header {
+            background: linear-gradient(135deg, var(--light-pink), var(--light-blue));
+            border: none;
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Cairo';
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .cart-btn-header:hover {
+            transform: scale(1.05);
+        }
+
+        nav { 
+            display: flex; 
+            gap: 10px; 
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px;
+            border-radius: 30px;
+        }
+        
+        nav button {
+            background: none;
+            border: 2px solid transparent;
+            color: white;
+            font-family: 'Cairo';
+            font-weight: 700;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        nav button.active, nav button:hover {
+            border-color: var(--light-pink);
+            background: rgba(255, 181, 167, 0.2);
+            color: var(--light-pink);
+        }
+
+        /* --- محتوى الصفحات --- */
+        .page {
+            display: none;
+            padding: 40px 8%;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .detail-section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 25px;
+            border-right: 8px solid var(--light-blue);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .detail-section h2 { color: var(--light-pink); margin-top: 0; }
+        
+        .slogan-box {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(173, 232, 244, 0.1), rgba(255, 181, 167, 0.1));
+            border-radius: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .slogan-box h1 {
+            font-size: 3rem;
+            color: var(--light-blue);
+            margin-bottom: 10px;
+        }
+        .slogan-box p {
+            font-size: 1.5rem;
+            color: var(--light-pink);
+            font-weight: 300;
+        }
+
+        /* --- شبكة المنتجات والتصنيفات --- */
+        .category-title {
+            color: var(--light-blue);
+            border-bottom: 2px solid var(--light-pink);
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .p-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .p-card:hover {
+            border-color: var(--light-pink);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(255, 181, 167, 0.15);
+        }
+
+        .p-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            background: #0f172a;
+        }
+
+        .p-price {
+            font-size: 22px;
+            color: var(--light-blue);
+            font-weight: 900;
+            margin: 15px 0;
+        }
+
+        .add-cart-btn {
+            background: linear-gradient(135deg, var(--dark-blue), var(--light-blue));
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Cairo';
+        }
+        
+        .add-cart-btn:hover {
+            background: linear-gradient(135deg, var(--light-pink), var(--dark-pink));
+            color: var(--dark);
+        }
+
+        /* --- وسائل التواصل الاجتماعي --- */
+        .social-box {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .social-box a { 
+            color: var(--text); 
+            font-size: 50px; 
+            transition: 0.3s; 
+            text-decoration: none;
+        }
+        .fa-facebook:hover { color: #1877f2; transform: scale(1.1); }
+        .fa-instagram:hover { color: #e1306c; transform: scale(1.1); }
+        .fa-whatsapp:hover { color: #25d366; transform: scale(1.1); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- الجزء العلوي من الهيدر: يحتوي على الشعار، البحث، والسلة -->
+        <div class="header-top">
+            <div class="logo-wrap" onclick="showPage('home')">
+                <div class="logo-box"><i class="fas fa-laptop-code"></i></div>
+                <div class="logo-text">WebiNet</div>
+            </div>
+            
+            <div class="search-wrapper">
+                <input type="text" id="search-input" onkeyup="searchProducts()" placeholder="ابحث عن منتجك المفضل من هنا...">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <button onclick="showPage('cart')" class="cart-btn-header">
+                <i class="fas fa-shopping-basket"></i>
+                <span>سلة التسوق</span>
+                (<span id="count">0</span>)
+            </button>
+        </div>
+
+        <!-- أزرار التنقل بين الصفحات -->
+        <nav>
+            <button onclick="showPage('home')" id="btn-home" class="active">الرئيسية</button>
+            <button onclick="showPage('about-site')" id="btn-about-site">نبذة عن الموقع</button>
+            <button onclick="showPage('about')" id="btn-about">من نحن</button>
+            <button onclick="showPage('products')" id="btn-products">عرض المنتجات</button>
+            <button onclick="showPage('contact')" id="btn-contact">اتصل بنا</button>
+        </nav>
+    </header>
+
+    <!-- الصفحة الرئيسية -->
+    <main id="home" class="page active">
+        <div class="slogan-box">
+            <h1>ويب نت | WebiNet</h1>
+            <p>التكنولوجيا كما لم ترها من قبل</p>
+        </div>
+        <div class="detail-section">
+            <h2>مرحباً بكم في منصتنا التكنولوجية الأولى</h2>
+            <p>نحن في WebiNet نسعى جاهدين لتقديم أفضل وأحدث الحلول التقنية التي تلامس حياتكم اليومية. بفضل تشكيلتنا الواسعة والفريدة، نضمن لك الحصول على جودة لا تضاهى وتجربة مستخدم مذهلة تواكب العصر الرقمي السريع.</p>
+        </div>
+        <div style="text-align: center;">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" style="width: 100%; max-width: 900px; border-radius: 30px; border: 2px solid var(--light-blue);">
+        </div>
+    </main>
+
+    <!-- صفحة نبذة عن الموقع/الشركة -->
+    <section id="about-site" class="page">
+        <div class="detail-section">
+            <h2>نبذة عن موقع WebiNet</h2>
+            <p>موقع WebiNet هو منصة إلكترونية رائدة ومتكاملة متخصصة في توفير أحدث المنتجات التقنية والأجهزة الذكية والكهربائية. انطلق الموقع ليكون همزة الوصل الأسرع والأكثر أماناً بين المستهلك وبين كبرى التكنولوجيات العالمية، مع التركيز على سهولة التصفح، وتقديم أسعار تنافسية تناسب تطلعات الجميع.</p>
+        </div>
+        <div style="text-align: center;">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" style="width:100%; max-width: 800px; border-radius: 25px; border: 2px solid var(--light-pink);">
+        </div>
+    </section>
+
+    <!-- صفحة من نحن -->
+    <section id="about" class="page">
+        <div class="detail-section">
+            <h2>من نحن؟</h2>
+            <p>نحن فريق من الخبراء والتقنيين الشغوفين بكل ما هو جديد في عالم الديجيتال والإلكترونيات. تأسست شركتنا لتلبية الاحتياجات المتزايدة للأجهزة الذكية والأدوات التعليمية والمنزلية الحديثة بجودة كفالة حقيقية وخدمات دعم فني متميزة تمتد لما بعد البيع.</p>
+        </div>
+        <div style="text-align: center;">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800" style="width:100%; max-width: 800px; border-radius: 25px; border: 2px solid var(--light-blue);">
+        </div>
+    </section>
+
+    <!-- صفحة المنتجات المصنفة -->
+    <section id="products" class="page">
+        <h1 style="text-align: center; color: var(--light-pink); font-size: 36px; margin-bottom: 10px;">معرض المنتجات المتميزة</h1>
+        <p style="text-align: center; color: #94a3b8; margin-bottom: 40px;">اكتشف مجموعتنا المتنوعة المقسمة حسب رغبتك</p>
+
+        <!-- الهواتف الخلوية -->
+        <h2 class="category-title"><i class="fas fa-mobile-alt"></i> الهواتف الخلوية</h2>
+        <div class="products-container" id="cat-phones"></div>
+
+        <!-- الأجهزة الكهربائية -->
+        <h2 class="category-title"><i class="fas fa-plug"></i> الأجهزة الكهربائية</h2>
+        <div class="products-container" id="cat-electric"></div>
+
+        <!-- الأجهزة التعليمية -->
+        <h2 class="category-title"><i class="fas fa-graduation-cap"></i> الأجهزة التعليمية</h2>
+        <div class="products-container" id="cat-edu"></div>
+
+        <!-- الحواسيب المحمولة -->
+        <h2 class="category-title"><i class="fas fa-laptop"></i> الحواسيب المحمولة</h2>
+        <div class="products-container" id="cat-laptops"></div>
+
+        <!-- الأجهزة اللوحية (تابليت وايباد) -->
+        <h2 class="category-title"><i class="fas fa-tablet-alt"></i> الأجهزة اللوحية (تابليت وايباد)</h2>
+        <div class="products-container" id="cat-tablets"></div>
+
+        <!-- اكسسوارات الكترونية -->
+        <h2 class="category-title"><i class="fas fa-headphones"></i> اكسسوارات إلكترونية</h2>
+        <div class="products-container" id="cat-accessories"></div>
+    </section>
+
+    <!-- صفحة اتصل بنا -->
+    <section id="contact" class="page">
+        <div class="detail-section">
+            <h2>يسعدنا تواصلكم معنا في أي وقت</h2>
+            <p>لأي استفسارات، طلبات خاصة، أو دعم فني مباشر، تواصل معنا فوراً عبر قنواتنا الرسمية المدرجة أدناه. فريق خدمة العملاء جاهز لخدمتك والرد عليك بكل سرعة واحترافية.</p>
+        </div>
+        
+        <!-- روابط التواصل الاجتماعي المطلوبة -->
+        <div class="social-box">
+            <a href="https://wa.me/962790000000" target="_blank" title="واتس آب"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" title="فيس بوك"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" title="انستغرام"><i class="fab fa-instagram"></i></a>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <h3>رقم التواصل المباشر: 079-000-0000</h3>
+            <h3>البريد الإلكتروني: Info@WebiNet.com</h3>
+        </div>
+    </section>
+
+    <!-- صفحة السلة -->
+    <section id="cart" class="page">
+        <h1 style="text-align: center; color: var(--light-blue);">حقيبة التسوق الخاصة بك</h1>
+        <div id="cart-content" style="text-align: center; padding: 50px; background: var(--card-bg); border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+            <i class="fas fa-shopping-cart" style="font-size: 80px; color: var(--light-pink); margin-bottom: 20px;"></i>
+            <h3>السلة فارغة حالياً.. املأها بأفضل المنتجات التقنية!</h3>
+            <button onclick="showPage('products')" class="add-cart-btn" style="width: 220px; margin-top: 15px;">تصفح المنتجات الآن</button>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: #64748b; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 50px;">
+        &copy; 2026 WebiNet - جميع الحقوق محفوظة لشركة ويب نت للتكنولوجيا
+    </footer>
+
+    <script>
+        // تنقل الصفحات الذكي
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            const btns = document.querySelectorAll('nav button');
+            
+            pages.forEach(p => p.classList.remove('active'));
+            btns.forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            // تحديث زر الملاحة النشط إذا كان موجوداً في الهيدر
+            const activeBtn = document.getElementById('btn-' + pageId);
+            if (activeBtn) activeBtn.classList.add('active');
+            
+            window.scrollTo(0,0);
+        }
+
+        // هيكلة بيانات المنتجات حسب التصنيفات المطلوبة بدقة (تم تعديل الأسعار لتكون متوسطة)
+        const productsData = {
+            phones: [
+                { name: "آيفون 15 برو ماكس", price: 549, img: "https://images.unsplash.com/photo-1695048133142-1a20484d256e?w=400" },
+                { name: "سامسونج جالكسي S24", price: 420, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400" }
+            ],
+            electric: [
+                { name: "ثلاجة ذكية انفيرتر", price: 395, img: "https://images.unsplash.com/photo-1571175432270-ef02d81a39d3?w=400" },
+                { name: "غسالة أوتوماتيك 9 كيلو", price: 210, img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400" }
+            ],
+            edu: [
+                { name: "مجهر رقمي إلكتروني للطلاب", price: 25, img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400" },
+                { name: "جهاز عرض بروجيكتور تعليمي", price: 95, img: "https://images.unsplash.com/photo-1535016120720-40c646be5580?w=400" }
+            ],
+            laptops: [
+                { name: "لابتوب HP برو بوك", price: 280, img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400" },
+                { name: "ماك بوك آير M3", price: 640, img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400" }
+            ],
+            tablets: [
+                { name: "أيباد برو 11 إنش", price: 360, img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400" },
+                { name: "تابليت سامسونج الترا", price: 245, img: "https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?w=400" }
+            ],
+            accessories: [
+                { name: "سماعة بلوتوث عازلة للضوضاء", price: 35, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" },
+                { name: "ساعة ذكية رياضية S9", price: 18, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" }
+            ]
+        };
+
+        let count = 0;
+
+        // وظيفة توليد كروت المنتجات تلقائياً داخل الحاويات المخصصة لها
+        function renderCategory(catKey, containerId) {
+            const container = document.getElementById(containerId);
+            const items = productsData[catKey];
+            
+            // سنقوم بتكرار العناصر لملء المتجر بمنتجات متعددة وجذابة لكل قسم
+            for (let i = 0; i < 6; i++) {
+                const data = items[i % items.length];
+                const card = document.createElement('div');
+                card.className = 'p-card';
+                card.setAttribute('data-name', data.name); // للبحث لاحقاً
+                card.innerHTML = `
+                    <img src="${data.img}" alt="${data.name}">
+                    <h3 style="font-size: 1.1rem; margin: 10px 0;">${data.name}</h3>
+                    <div class="p-price">${data.price} JOD</div>
+                    <button class="add-cart-btn" onclick="add()"><i class="fas fa-cart-plus"></i> إضافة للسلة</button>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        // تشغيل توليد البيانات فور تحميل الصفحة
+        renderCategory('phones', 'cat-phones');
+        renderCategory('electric', 'cat-electric');
+        renderCategory('edu', 'cat-edu');
+        renderCategory('laptops', 'cat-laptops');
+        renderCategory('tablets', 'cat-tablets');
+        renderCategory('accessories', 'cat-accessories');
+
+        // دالة الإضافة للسلة وتحديث الرقم العلوي في شريط العرض
+        function add() {
+            count++;
+            document.getElementById('count').innerText = count;
+            alert("تمت إضافة المنتج إلى سلة التسوق الخاصة بك بنجاح!");
+        }
+
+        // دالة البحث التفاعلية من خلال شريط العرض العلوي
+        function searchProducts() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const cards = document.querySelectorAll('.p-card');
+            
+            // إذا كان المستخدم يبحث وهو ليس في صفحة المنتجات، سيتم نقله إليها تلقائياً ليرى النتائج
+            const productsPage = document.getElementById('products');
+            if(!productsPage.classList.contains('active')) {
+                showPage('products');
+            }
+
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                if (name.includes(query)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
